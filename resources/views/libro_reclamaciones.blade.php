@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Libro de Reclamaciones Virtual</title>
     <!-- Bootstrap 5 CSS -->
+    <script src="https://www.google.com/recaptcha/enterprise.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light py-4">
@@ -165,6 +166,15 @@
                                 Declaro ser el titular del servicio y que los datos consignados en la presente hoja de reclamación son verdaderos.
                             </label>
                         </div>
+                            <div class="mb-3">
+                            
+                            <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.key') }}"></div>
+
+                            @error('g-recaptcha-response')
+                                <span class="text-danger"><small>{{ $message }}</small></span>
+                            @enderror
+                        </div>
+
 
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary btn-lg">Enviar Hoja de Reclamación</button>

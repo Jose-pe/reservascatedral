@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use App\Models\Reclamo;
 
 class ReclamoController extends Controller
@@ -31,6 +32,17 @@ class ReclamoController extends Controller
             'detalle_reclamo' => 'required|string',
             'pedido_solicitud' => 'required|string',
             'terminos' => 'required|accepted',
+              'g-recaptcha-response' => ['required', function ($attribute, $value, $fail) {
+                $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret'   => config('services.recaptcha.secret'),
+                'response' => $value,
+                'remoteip' => request()->ip(),
+            ]);
+
+            if (!$response->json('success')) {
+                $fail('La validación del CAPTCHA ha fallado. Inténtalo de nuevo.');
+            }
+        }],
         ]);
 
         // 2. Generar Correlativo Único Automático
