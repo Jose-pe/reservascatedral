@@ -52,6 +52,7 @@ Route::get('/admin_edit_reserva/{id}', [App\Http\Controllers\ReservaController::
 Route::put('/admin_update_reserva/{id}', [App\Http\Controllers\ReservaController::class, 'admin_update_reserva'])->middleware('auth','admin')->name('admin_update_reserva');
 Route::get('/admin_filtrar_email', [App\Http\Controllers\ReservaController::class, 'admin_filtrar_email'])->middleware('auth','admin')->name('admin_filtrar_email');
 Route::get('/admin_filtrar_fecha', [App\Http\Controllers\ReservaController::class, 'admin_filtrar_fecha'])->middleware('auth','admin')->name('admin_filtrar_fecha');
+Route::get('/admin_ficha_reserva/{id}', [App\Http\Controllers\ReservaController::class, 'ficha_reserva'])->middleware('auth','admin')->name('admin_ficha_reserva');
 Route::get('/admin_filtrar_etiqueta', [App\Http\Controllers\ReservaController::class, 'admin_filtrar_etiqueta'])->middleware('auth','admin')->name('admin_filtrar_etiqueta');
 Route::get('/admin_reclamos_index', [ReclamoAdminController::class, 'index'])->middleware('auth','admin')->middleware('auth','admin')->name('admin_reclamos_index');
 Route::get('/admin_reclamos_exportar', [ReclamoAdminController::class, 'exportCsv'])->middleware('auth','admin')->name('admin_reclamos_export');

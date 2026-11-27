@@ -209,13 +209,11 @@
                 @endif
                  @if ($reserva->state === 'Cancelado')
                 <td ><a class="badge bg-danger p-2">{{$reserva->state}}</a></td>   
-                @endif
-               
-                
+                @endif   
                 <td>
-                  <button onclick="openModal_obs()"   data-bs-toggle="tooltip" data-bs-placement="top" title="Ver  texto observacion" class="btn btn-success btn-sm" > <i class="fa-regular fa-eye " style="color: rgb(255, 255, 255);"></i>  </button>
-                  
-                </td>
+                 <a target="blank" href="{{route('admin_ficha_reserva', $reserva->id)}}"   data-bs-toggle="tooltip" data-bs-placement="top" title="Ver ficha de reserva" class="btn btn-success btn-sm" > <i class="fa-solid fa-receipt fa-lg" style="color: rgb(255, 255, 255);"></i></a>
+                </td>                      
+                
                 <td class="d-flex justify-content-center gap-2">  
                   <form action="{{ route('admin_atendido_state', ['id' => $reserva->id]) }}" method="post" style="display:inline-block;">
                     @csrf
@@ -312,7 +310,7 @@
 
                 
                 <td>
-                  <button onclick="openModal_obs_sig()" data-bs-toggle="tooltip" data-bs-placement="top" title="Ver  texto observacion" class="btn btn-success btn-sm" > <i class="fa-regular fa-eye " style="color: rgb(255, 255, 255);"></i>  </button>
+                   <a target="blank" href="{{route('admin_ficha_reserva', $reserva_siguiente->id)}}"   data-bs-toggle="tooltip" data-bs-placement="top" title="Ver ficha de reserva" class="btn btn-success btn-sm" > <i class="fa-solid fa-receipt fa-lg" style="color: rgb(255, 255, 255);"></i>  </a>
                   
                 </td>
                   <td>           
@@ -744,7 +742,7 @@
                             </select>
           </div>
           <label class="ps-2">Observaciones</label>
-          <div class="mb-2"><textarea class="form-control" type="text" id="observation" name="observation" rows="15" placeholder="La reserva tiene observaciones ? Soporta gasta 150 MIL CARACTERES"></textarea> </div>
+          <div class="mb-2"><textarea class="form-control" type="text" id="observation" name="observation" rows="15" placeholder="La reserva tiene observaciones?  {{'<br>'}} Este area de texto soporta hast 200,000 caracteres."></textarea> </div>
 
       <div class="modal-footer">
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -774,40 +772,6 @@
   modal.show();
 }
 
-  const observationModal = new bootstrap.Modal(document.getElementById('observationModal'));
-  function openModal_obs(){
-  
-  /*document.getElementById('cliente').value='';
-  document.getElementById('email').value='';
-  document.getElementById('telefono').value='';
-  document.getElementById('personas').value='';
-  document.getElementById('fecha').value='';
-  document.getElementById('hora').value='';
-  document.getElementById('servicio').value='';
-  document.getElementById('restricciones').value='';
-  document.getElementById('kids').value='';
-  document.getElementById('etiqueta').value='';
-  document.getElementById('estado').value='';*/
-  observationModal.show();
-}
-
-
-const siguiente_observationModal = new bootstrap.Modal(document.getElementById('siguiente_observationModal'));
-  function openModal_obs_sig(){
-  
-  /*document.getElementById('cliente').value='';
-  document.getElementById('email').value='';
-  document.getElementById('telefono').value='';
-  document.getElementById('personas').value='';
-  document.getElementById('fecha').value='';
-  document.getElementById('hora').value='';
-  document.getElementById('servicio').value='';
-  document.getElementById('restricciones').value='';
-  document.getElementById('kids').value='';
-  document.getElementById('etiqueta').value='';
-  document.getElementById('estado').value='';*/
-  siguiente_observationModal.show();
-}
 function showSection(id, element) {
 
     document.querySelectorAll('.section').forEach(sec => {

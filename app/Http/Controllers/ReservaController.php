@@ -21,6 +21,15 @@ class ReservaController extends Controller
     {
         return view('reservas_comensales');
     }
+    public function ficha_reserva($id)
+    {
+        if (Auth::user()->role !== 'admin') {
+                return view('welcome');
+            }   
+        $reserva = Reserva::find($id);
+        return view('admin_ficha_reserva', compact('reserva'));
+        
+    }
 
     public function reservas_telefono()
     {
