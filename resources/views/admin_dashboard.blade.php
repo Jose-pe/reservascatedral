@@ -649,7 +649,12 @@
       </div>
       <div class="modal-body">
         <p>
-          {!! nl2br(e($reserva->observation)) !!}.
+         @empty($reserva)
+            <span class="text-muted">Sin observaciones</span>
+          @endempty
+          @isset($reserva)                      
+           {!! nl2br(e($reserva->observation)) !!}.
+          @endisset     
         </p>
       </div>
       <div class="modal-footer">
@@ -668,7 +673,13 @@
       </div>
       <div class="modal-body">
         <p>
-          {!! nl2br(e($reserva_siguiente->observation)) !!}.
+         @empty($reserva_siguiente)
+                    <span class="text-muted">Sin observaciones</span>
+          @endempty
+          @isset($reserva_siguiente)  
+                    
+                    {!! nl2br(e($reserva_siguiente->observation)) !!}.
+          @endisset     
         </p>
       </div>
       <div class="modal-footer">
