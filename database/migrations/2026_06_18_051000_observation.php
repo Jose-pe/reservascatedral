@@ -11,8 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        
         Schema::table('reservas', function (Blueprint $table) {
-             $table->string('observation')->nullable()->default('Ninguna');
+            // Cambia el tipo de dato sin default() para evitar errores en MySQL/MariaDB
+            $table->longtext('observation')->nullable()->change();
         });
     }
 

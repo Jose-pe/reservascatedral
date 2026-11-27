@@ -208,10 +208,14 @@
                 <td ><a class="badge bg-success p-2">{{$reserva->state}}</a></td>
                 @endif
                  @if ($reserva->state === 'Cancelado')
-                <td ><a class="badge bg-danger p-2">{{$reserva->state}}</a></td>
+                <td ><a class="badge bg-danger p-2">{{$reserva->state}}</a></td>   
                 @endif
                
-                <td>{{$reserva->observation}}</td>
+                
+                <td>
+                  <button onclick="openModal_obs()"   data-bs-toggle="tooltip" data-bs-placement="top" title="Ver  texto observacion" class="btn btn-success btn-sm" > <i class="fa-regular fa-eye " style="color: rgb(255, 255, 255);"></i>  </button>
+                  
+                </td>
                 <td class="d-flex justify-content-center gap-2">  
                   <form action="{{ route('admin_atendido_state', ['id' => $reserva->id]) }}" method="post" style="display:inline-block;">
                     @csrf
@@ -306,7 +310,11 @@
                 <td ><a class="badge bg-danger p-2">{{$reserva_siguiente->state}}</a></td>
                 @endif  
 
-                <td>{{$reserva_siguiente->observation}}</td>
+                
+                <td>
+                  <button onclick="openModal_obs_sig()" data-bs-toggle="tooltip" data-bs-placement="top" title="Ver  texto observacion" class="btn btn-success btn-sm" > <i class="fa-regular fa-eye " style="color: rgb(255, 255, 255);"></i>  </button>
+                  
+                </td>
                   <td>           
                  
                     <form action="{{ route('admin_edit_reserva', ['id' => $reserva_siguiente->id]) }}" method="get" style="display:inline-block;">     
@@ -351,7 +359,7 @@
                 <th>Estado de Pago</th>
                 <th>Etiqueta</th>
                 <th>Estado de Reserva</th>  
-                <th>Observaciones</th>              
+                    
                
               </tr>
             </thead>
@@ -394,7 +402,7 @@
                 @endif 
                 
 
-                <td>{{$reserva_state->observation}}</td>
+              
                  {{-- <td >  
                    <form action="{{ route('admin_edit_reserva', ['id' => $reserva_state->id]) }}" method="get" style="display:inline-block;">     
                     @csrf
@@ -439,7 +447,7 @@
                 <th>Estado de Pago</th>
                 <th>Etiqueta</th>
                 <th>Estado de Reserva</th>   
-                <th>Observaciones</th>             
+                         
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -491,7 +499,7 @@
                 @if ($reserva_pendiente->state === 'Cancelado')
                 <td ><a class="badge bg-danger p-2">{{$reserva_pendiente->state}}</a></td>
                 @endif
-                <td>{{$reserva_pendiente->observation}}</td>
+               
                  <td class="d-flex justify-content-center gap-2">                   
                     <button type="submit" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="top" title="Confirmar"><i class="bi bi-check-square"></i></button>
                   </form>            
@@ -504,7 +512,7 @@
                   <form action="{{ route('admin_delete_reserva', ['id' => $reserva_pendiente->id]) }}" method="post" style="display:inline-block;">
                     @csrf
                     @method('POST')
-                    <button type="submit" class="btn btn-sm btn-danger"><i class="fa-regular fa-circle-xmark fa-lg" style="color: rgb(255, 255, 255);"></i></button>
+                    <button type="submit" class="btn btn-sm btn-danger"><i class="fa-regular fa-circle-xmark fa-lg" style="color: rgb(18, 12, 105);"></i></button>
                   </form>
                 </td>
               </tr>
@@ -544,7 +552,7 @@
                 <th>Estado de Pago</th>
                 <th>Etiqueta</th>
                 <th>Estado de Reserva</th> 
-                <th>Observaciones</th>               
+                              
                 <th>Acciones</th>
               </tr>
             </thead>
@@ -587,7 +595,7 @@
                 @if ($reserva_hoy->state === 'Atendido')
                 <td ><a class="badge bg-primary p-2">{{$reserva_hoy->state}}</a></td>
                 @endif  
-                  <td>{{$reserva_hoy->observation}}</td>
+                  
                  <td>
                   <form action="{{ route('admin_edit_reserva', ['id' => $reserva_hoy->id]) }}" method="get" style="display:inline-block;">     
                     @csrf
@@ -630,6 +638,47 @@
     </div>
   </div>
 </div>
+
+<!--  MODAL OBSERVACIONES -->
+<div class="modal fade" id="observationModal">
+  <div class="modal-dialog">
+    <div class="modal-content bg-ligth text-dark">
+      <div class="modal-header">
+        <h5 class="modal-title">Observaciones</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          {!! nl2br(e($reserva->observation)) !!}.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="siguiente_observationModal">
+  <div class="modal-dialog">
+    <div class="modal-content bg-ligth text-dark">
+      <div class="modal-header">
+        <h5 class="modal-title">Observaciones</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          {!! nl2br(e($reserva_siguiente->observation)) !!}.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 <!-- MODAL -->
 <div class="modal fade" id="reservaModal">
@@ -683,8 +732,8 @@
                             <option value="Confirmado">Confirmado</option>                        
                             </select>
           </div>
-          <lAbel class="ps-2">Observaciones</lAbel>
-          <div class="mb-2"><textarea class="form-control" type="text" id="observation" name="observation" rows="2" placeholder="La reserva tiene observaciones ?"></textarea> </div>
+          <label class="ps-2">Observaciones</label>
+          <div class="mb-2"><textarea class="form-control" type="text" id="observation" name="observation" rows="15" placeholder="La reserva tiene observaciones ? Soporta gasta 150 MIL CARACTERES"></textarea> </div>
 
       <div class="modal-footer">
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -693,6 +742,7 @@
       </form>
     </div>
   </div>
+</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
@@ -713,6 +763,40 @@
   modal.show();
 }
 
+  const observationModal = new bootstrap.Modal(document.getElementById('observationModal'));
+  function openModal_obs(){
+  
+  /*document.getElementById('cliente').value='';
+  document.getElementById('email').value='';
+  document.getElementById('telefono').value='';
+  document.getElementById('personas').value='';
+  document.getElementById('fecha').value='';
+  document.getElementById('hora').value='';
+  document.getElementById('servicio').value='';
+  document.getElementById('restricciones').value='';
+  document.getElementById('kids').value='';
+  document.getElementById('etiqueta').value='';
+  document.getElementById('estado').value='';*/
+  observationModal.show();
+}
+
+
+const siguiente_observationModal = new bootstrap.Modal(document.getElementById('siguiente_observationModal'));
+  function openModal_obs_sig(){
+  
+  /*document.getElementById('cliente').value='';
+  document.getElementById('email').value='';
+  document.getElementById('telefono').value='';
+  document.getElementById('personas').value='';
+  document.getElementById('fecha').value='';
+  document.getElementById('hora').value='';
+  document.getElementById('servicio').value='';
+  document.getElementById('restricciones').value='';
+  document.getElementById('kids').value='';
+  document.getElementById('etiqueta').value='';
+  document.getElementById('estado').value='';*/
+  siguiente_observationModal.show();
+}
 function showSection(id, element) {
 
     document.querySelectorAll('.section').forEach(sec => {

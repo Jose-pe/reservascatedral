@@ -208,8 +208,7 @@
                 <th>Ocación</th>
                 <th>Estado de Pago</th>
                 <th>Etiqueta</th>
-                <th>Estado</th>   
-                <th>Observasiones</th>     
+                <th>Estado</th>                       
                 <th>Último Usuario</th>          
                
               </tr>
@@ -254,7 +253,7 @@
                  <td ><a class="badge bg-light text-dark p-2" >{{$reserva->state}}</a></td>
                 @endif
                
-                    <td>{{$reserva->observation}}</td>
+                   
                     <td>{{$reserva->id_admin}}</td>
                 
                 {{--<td class="p-0">  
