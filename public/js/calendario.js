@@ -3,13 +3,15 @@ const calendarBody = document.getElementById('calendarBody');
 const monthDisplay = document.getElementById('monthDisplay');
 const selectedDateText = document.getElementById('selectedDateText');
 
-// Esta variable debe estar FUERA de la función para que los botones la puedan modificar
+// Fechas bloqueadas en formato "DD/MM" (aplica para cualquier año)
+const blockedDates = ['24/12', '25/12', '31/12'];
+
 let date = new Date(); 
 
 // 2. Función para formatear la fecha
 function formatDate(day, month, year) {
   const d = String(day).padStart(2, '0');
-  const m = String(month + 1).padStart(2, '0'); // +1 porque los meses van de 0 a 11
+  const m = String(month + 1).padStart(2, '0');
   const y = year;
   return `${d}/${m}/${y}`;
 }
@@ -49,14 +51,17 @@ function renderCalendar() {
     cell.innerText = day;
     
     const currentCellDate = new Date(year, month, day);
+    
+    // Verificamos si el "DD/MM" está en la lista de fechas bloqueadas
+    const isBlocked = blockedDates.includes(dateString.slice(0, 5));
 
-    // Validación de fechas pasadas
-    if (currentCellDate < today) {
-      cell.classList.add('disabled'); 
+    // Validación de fechas pasadas y feriados bloqueados
+    if (currentCellDate < today || isBlocked) {
+      cell.classList.add('disabled');
     } else {
       if (savedDate === dateString) {
         cell.classList.add('selected');
-        if(selectedDateText) selectedDateText.innerText = dateString;
+        if (selectedDateText) selectedDateText.innerText = dateString;
       }
 
       cell.onclick = () => {
@@ -64,7 +69,7 @@ function renderCalendar() {
         
         document.querySelectorAll('#calendarBody td').forEach(td => td.classList.remove('selected'));
         cell.classList.add('selected');
-        if(selectedDateText) selectedDateText.innerText = dateString;
+        if (selectedDateText) selectedDateText.innerText = dateString;
       };
     }
 
@@ -75,7 +80,7 @@ function renderCalendar() {
 
 // 4. Eventos de Navegación (Botones Mes Anterior / Siguiente)
 document.getElementById('prevMonth').onclick = (e) => { 
-  e.preventDefault(); // Evita recargas si el botón está en un formulario
+  e.preventDefault();
   date.setMonth(date.getMonth() - 1); 
   renderCalendar(); 
 };
