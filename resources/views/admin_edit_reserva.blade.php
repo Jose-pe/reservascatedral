@@ -143,7 +143,7 @@
                             <div class="col-md-6">
                                 <label for="hora" class="form-label text-muted fw-semibold mb-1">Hora</label>
                                 <div class="input-group">
-                                    <input type="time" class="form-control form-control-modern @error('reservation_time') is-invalid @enderror" id="reservation_time" name="reservation_time" value="{{ old('reservation_time', $reserva->reservation_time ? \Carbon\Carbon::parse($reserva->reservation_time)->format('H:i') : '') }}" required>
+                                    <input type="time" min="11:00" max="22:30" class="form-control form-control-modern @error('reservation_time') is-invalid @enderror" id="reservation_time" name="reservation_time" value="{{ old('reservation_time', $reserva->reservation_time ? \Carbon\Carbon::parse($reserva->reservation_time)->format('H:i') : '') }}" required>
                                 </div>
                                 @error('reservation_time') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                             </div>
@@ -234,7 +234,7 @@
                          {{-- Obsercaciones --}}
                         <div class="mb-3">
                             <label for="observation" class="form-label text-muted fw-semibold mb-1">Observaciones</label>
-                            <textarea type="text"  class="form-control form-control-modern @error('observation') is-invalid @enderror" id="observation" name="observation" value="{{ old('observation', $reserva->observation) }}">{{$reserva->observation}}</textarea>
+                            <textarea type="text" rows="15"  class="form-control form-control-modern @error('observation') is-invalid @enderror" id="observation" name="observation" value="{{ old('observation', $reserva->observation) }}">{{$reserva->observation}}</textarea>
                             @error('observation') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 

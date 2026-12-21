@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Reserva;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Mesa;
+use App\Models\DetalleReservas;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
 use App\Exports\ReservasTomorrow;
@@ -238,14 +240,34 @@ class ReservaController extends Controller
 
       public function admin_noshow_state(Request $request, $id)
     {  
-         if (Auth::user()->role !== 'admin') {
-                return view('welcome');
-            }
-        $reserva = Reserva::find($id);
-        $reserva->state = "noShow";     
-        $input['id_admin'] = Auth::user()->email;    
-        $reserva->save();
-         return redirect()->back()->with('status', 'Estado de la reserva actualizado');
+       if (!Auth::check() || Auth::user()->role !== 'admin') {
+        if ($request->expectsJson()) {
+            return response()->json(['error' => 'No autorizado'], 403);
+        }
+        return view('welcome');
+    }
+
+    $reserva = Reserva::find($id);
+
+    if (!$reserva) {
+        if ($request->expectsJson()) {
+            return response()->json(['error' => 'Reserva no encontrada'], 404);
+        }
+        return redirect()->back()->with('error', 'Reserva no encontrada');
+    }
+
+    $reserva->state = 'noShow';
+    $reserva->id_admin = Auth::user()->email; // Antes se guardaba en $input pero no en $reserva
+    $reserva->save();
+
+    if ($request->expectsJson()) {
+        return response()->json([
+            'message' => 'Reserva marcada como No Show correctamente.',
+            'reserva' => $reserva
+        ], 200);
+    }
+
+    return redirect()->back()->with('status', 'Estado de la reserva actualizado');
     }
      
     public function admin_filtros()
@@ -526,6 +548,8 @@ class ReservaController extends Controller
         $reserva = Reserva::find($id);
         $reserva->state_asignation = "asignado"; 
         $reserva->save();  
+        return response()->json(['success' => true, 'message' => 'Asignación Exitosa']);
+
     }
 
     public function update_mesas_quitar_asignacion(Request $request, $id){
@@ -553,6 +577,6 @@ class ReservaController extends Controller
         $reserva->state = "Atendido";     
         $input['id_admin'] = Auth::user()->email;    
         $reserva->save();
-         return response()->json(['success' => true, 'message' => 'Reserva Atendida']);
+        return response()->json(['success' => true, 'message' => 'Reserva Atendida']);
     }
 }

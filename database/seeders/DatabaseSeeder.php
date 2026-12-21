@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Reserva;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -46,12 +47,35 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('soporte-campanayoc-666999'),
         ]);*/
 
-       User::create([
+       /*User::create([
             'name' => 'Marketing_General',
             'email' => 'marketing@campanayoc.com',
             'role' => 'admin',
             'password' => Hash::make('marketing-campanayoc-081'),
+        ]);*/
+        
+         Reserva::create([
+            'name' =>'mesa_bloqueada',
+            'email' =>'mesa_bloqueada@emial.com',
+            'phone' =>'666666666',        
+            'guests' =>'666',
+            'reservation_date' =>'12/15/2026',
+            'reservation_time' =>'11:00',
+            'service' => 'Almuerzo',
+            'food_restrictions' =>0,
+            'food_description' => 'np',
+            'kids_under_12' => 0,
+            'kids_count' => 0,
+            'special_time' => 'No',
+            'label ' =>'Reserva web',
+            'pay_state' =>'No Aplica',
+            'state' =>'disponible',
+            'observation' =>'no tiene',
+            'id_admin' =>'admin@olivo@gmail',
+            'state_asignation' =>'asignado',   
         ]);
+
+
 
     }
 }

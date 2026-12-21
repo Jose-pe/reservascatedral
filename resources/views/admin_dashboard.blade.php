@@ -41,6 +41,7 @@
     .section.active { display:block; }
     td{
       text-align: center !important;
+      font-size: 0.9rem !important;
     }
       th{
       text-align: center !important;
@@ -215,27 +216,27 @@
                 </td>                      
                 
                 <td class="d-flex justify-content-center gap-2">  
-                  <form action="{{ route('admin_atendido_state', ['id' => $reserva->id]) }}" method="post" style="display:inline-block;">
+                 {{--- <form action="{{ route('admin_atendido_state', ['id' => $reserva->id]) }}" method="post" style="display:inline-block;">
                     @csrf
                     @method('POST')
                    <button type="submit" class="btn btn-sm btn-success" data-bs-toggle="tooltip" data-bs-placement="top" title="Atendido"><i class="fa-solid fa-user-check" style="color: rgb(255, 255, 255);"></i></button>
 
-                </form> 
-                 <form action="{{ route('admin_noshow_state', ['id' => $reserva->id]) }}" method="post" style="display:inline-block;">
+                </form>--}} 
+                 {{--<form action="{{ route('admin_noshow_state', ['id' => $reserva->id]) }}" method="post" style="display:inline-block;">
                     @csrf
                     @method('POST')
                    <button type="submit" class="btn btn-sm btn-dark" data-bs-toggle="tooltip" data-bs-placement="top" title="No Show" ><i class="fa-solid fa-users-slash" style="color: rgb(255, 255, 255);"></i></button>
 
-                </form> 
+                </form>--}} 
                  <form action="{{ route('admin_edit_reserva', ['id' => $reserva->id]) }}" method="get" style="display:inline-block;">     
                     @csrf
                     @method('GET')           
-                    <button type="submit" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                    <button data-bs-toggle="tooltip" data-bs-placement="top" title="Editar"  type="submit" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
                   </form>
                   <form action="{{ route('admin_delete_reserva', ['id' => $reserva->id]) }}" method="post" style="display:inline-block;">
                     @csrf
                     @method('POST')
-                    <button type="submit" class="btn btn-sm btn-danger"><i class="fa-regular fa-circle-xmark fa-lg" style="color: rgb(255, 255, 255);"></i></button>
+                    <button  data-bs-toggle="tooltip" data-bs-placement="top" title="Eliminar"  type="submit" class="btn btn-sm btn-danger"><i class="fa-regular fa-circle-xmark fa-lg" style="color: rgb(255, 255, 255);"></i></button>
                   </form>
                 </td>
               </tr>
@@ -318,13 +319,13 @@
                     <form action="{{ route('admin_edit_reserva', ['id' => $reserva_siguiente->id]) }}" method="get" style="display:inline-block;">     
                     @csrf
                     @method('GET')           
-                    <button type="submit" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                    <button data-bs-toggle="tooltip" data-bs-placement="top" title="Editar" type="submit" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
                   </form>
                 
                   <form action="{{ route('admin_delete_reserva', ['id' => $reserva_siguiente->id]) }}" method="post" style="display:inline-block;">
                     @csrf
                     @method('POST')
-                    <button type="submit" class="btn btn-sm btn-danger"><i class="fa-regular fa-circle-xmark fa-lg" style="color: rgb(255, 255, 255);"></i></button>
+                    <button type="submit"  data-bs-toggle="tooltip" data-bs-placement="top" title="Eliminar" class="btn btn-sm btn-danger"><i class="fa-regular fa-circle-xmark fa-lg" style="color: rgb(255, 255, 255);"></i></button>
                   </form>                </td>
               </tr>
               @endforeach
@@ -504,13 +505,13 @@
                     <form action="{{ route('admin_edit_reserva', ['id' => $reserva_pendiente->id]) }}" method="get" style="display:inline-block;">     
                     @csrf
                     @method('GET')           
-                    <button type="submit" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                    <button data-bs-toggle="tooltip" data-bs-placement="top" title="Editar" type="submit" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
                   </form>
                  
                   <form action="{{ route('admin_delete_reserva', ['id' => $reserva_pendiente->id]) }}" method="post" style="display:inline-block;">
                     @csrf
                     @method('POST')
-                    <button type="submit" class="btn btn-sm btn-danger"><i class="fa-regular fa-circle-xmark fa-lg" style="color: rgb(18, 12, 105);"></i></button>
+                    <button  data-bs-toggle="tooltip" data-bs-placement="top" title="Elminar" type="submit" class="btn btn-sm btn-danger"><i class="fa-regular fa-circle-xmark fa-lg" style="color: rgb(18, 12, 105);"></i></button>
                   </form>
                 </td>
               </tr>
@@ -833,10 +834,19 @@ function procesarFormulario(event) {
     boton.innerText = "Procesando...";
   }
 
-   var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-  var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+   const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+  const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
   return new bootstrap.Tooltip(tooltipTriggerEl)
-})
+});
+
+ const input = document.getElementById('name');
+
+  if (input) {
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/[0-9]/g, '');
+    });
+  }
+
 </script>
 
 

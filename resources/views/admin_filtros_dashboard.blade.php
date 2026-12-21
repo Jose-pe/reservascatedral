@@ -38,6 +38,7 @@
     .section.active { display:block; }
     td{
       text-align: center !important;
+      font-size: 0.9rem !important;
     }
       th{
       text-align: center !important;
@@ -212,7 +213,7 @@
                 <th>Estado de Pago</th>
                 <th>Etiqueta</th>
                 <th>Estado</th>                              
-                <th>Acciones</th>
+                
               </tr>
             </thead>
             <tbody>
@@ -252,10 +253,10 @@
                 <td ><a class="badge bg-primary p-2">{{$reserva->state}}</a></td>
                 @endif
                    @if ($reserva->state === 'noShow')
-                <td ><a class="badge bg-ligth p-2" >{{$reserva->state}}</a></td>
+                <td ><a class="badge bg-dark p-2" >{{$reserva->state}}</a></td>
                 @endif
                
-                                  
+                   {{--               
                 <td class="p-0">  
                     <form action="{{ route('admin_edit_reserva', ['id' => $reserva->id]) }}" method="GET" style="display:inline-block;">
                     @csrf
@@ -269,7 +270,7 @@
                     @method('POST')
                     <button type="submit" class="btn btn-sm btn-danger"><i class="fa fa-circle-xmark" style="color: rgb(255, 255, 255);"></i></button>
                   </form>
-                </td>
+                </td>--}}
               </tr>
               @endforeach
             </tbody>

@@ -13,6 +13,7 @@ class DetalleReservas extends Model
             'name',
             'comensales',
             'service',
+            'description',
             'ninos',          
             'reservation_date',
             'reservation_time',

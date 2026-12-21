@@ -84,11 +84,20 @@ Route::post('/update_mesas_asignacion/{id}', [App\Http\Controllers\ReservaContro
 Route::put('/update_mesas_quitar_asignacion/{id}', [App\Http\Controllers\ReservaController::class, 'update_mesas_quitar_asignacion'])->middleware('auth','admin')->name('update_mesas_quitar_asignacion');
 Route::put('/mesas_atendido_state/{id}', [App\Http\Controllers\ReservaController::class, 'mesas_atendido_state'])->middleware('auth','admin')->name('mesas_atendido_state');
 
-
+//GESTION DE MESAS
+   
+Route::get('/administrador_mesas_query', [App\Http\Controllers\MesaController::class, 'index_vista_mesas'])->middleware('auth','admin')->name('administracion_mesas_query');
+Route::put('/bloquear_mesa/{id}', [MesaController::class, 'bloquearMesa'])->middleware('auth','admin');
+Route::post('/bloquear_zona', [MesaController::class, 'bloquearZona'])->middleware('auth','admin');
+//delete bloqueo mesa individual que si el id es de la tabla detalle_reservas, usando el metodo destroy_detalle_reserva y el id 95 de reservas que le pertenece a el usuario .
+Route::delete('/destroy_bloqueo_zona/{id}', [MesaController::class, 'destroyBloqueoZona'])->middleware('auth','admin');
+Route::delete('/destroy_bloqueo_mesa/{id}', [MesaController::class, 'destroyBloqueoMesa'])->middleware('auth','admin')->name('destroy_bloqueo_mesa');
+;
 
 //DETALLE DE RESERVA
 Route::delete('/destroy_detalle_reserva/{id_reserva}', [App\Http\Controllers\DetalleReservasController::class, 'destroy_detalle_reserva'])->middleware('auth','admin')->name('destroy_detalle_reserva');
 Route::post('/guardar_detalle_reserva',[App\Http\Controllers\DetalleReservasController::class, 'store'])->middleware('auth','admin')->name('guardar_detalle_reserva');
+Route::post('/guardar_detalle_reserva_multimesa',[App\Http\Controllers\DetalleReservasController::class, 'guardarDetalleReserva_multimesa'])->middleware('auth','admin')->name('guardar_detalle_reserva_multimesa');
 Route::get('/mostrar_porfecha', [App\Http\Controllers\DetalleReservasController::class, 'mostrar_porfecha'])->middleware('auth','admin')->name('/mostrar_porfecha');
 
 
