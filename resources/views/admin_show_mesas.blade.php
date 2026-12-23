@@ -537,33 +537,33 @@
                             <label for="zona_select_reserva" class="form-label small text-warning fw-bold text-uppercase">
                                 <i class="fa-solid fa-list-check me-1"></i> Asociar a una Reserva
                             </label>
-                            <select id="zona_select_reserva" class="form-select bg-dark-card border-dark-custom text-white">
+                            <select id="zona_select_reserva" class="form-select bg-input border-dark-custom text-white">
                                
                             </select>
                         </div>
                             <div class="row g-3 mb-3">
                                 <div class="col-md-8">
                                     <label for="zona_nombre_reserva" class="form-label small text-secondary fw-bold text-uppercase">Nombre de la persona (Reserva)</label>
-                                    <input disabled type="text" id="zona_nombre_reserva" class="form-control bg-dark-card border-dark-custom text-white" placeholder="Ej. Evento Corporativo / Juan Pérez" required>
+                                    <input disabled type="text" id="zona_nombre_reserva" class="form-control bg-input border-dark-custom text-white" placeholder="Ej. Evento Corporativo / Juan Pérez" required>
                                 </div>
                                 <div class="col-md-4">
                                     <label for="zona_comensales" class="form-label small text-secondary fw-bold text-uppercase">N° Comensales</label>
-                                    <input disabled type="number" id="zona_comensales" class="form-control bg-dark-card border-dark-custom text-white" min="1" value="10" required>
+                                    <input disabled type="number" id="zona_comensales" class="form-control bg-input border-dark-custom text-white" min="1" value="10" required>
                                 </div>
                             </div>
 
                             <div class="row g-3 mb-3">
                                 <div class="col-md-4">
                                     <label for="zona_fecha" class="form-label small text-secondary fw-bold text-uppercase">Fecha de Reserva</label>
-                                    <input disabled type="date" id="zona_fecha" class="form-control bg-dark-card border-dark-custom text-white" required>
+                                    <input disabled type="date" id="zona_fecha" class="form-control bg-input border-dark-custom text-white" required>
                                 </div>
                                 <div class="col-md-4">
                                     <label for="zona_hora_inicio" class="form-label small text-secondary fw-bold text-uppercase">Hora Inicio</label>
-                                    <input disabled type="time"  id="zona_hora_inicio" class="form-control bg-dark-card border-dark-custom text-white" required>
+                                    <input disabled type="time"  id="zona_hora_inicio" class="form-control bg-input border-dark-custom text-white" required>
                                 </div>
                                 <div class="col-md-4">
                                     <label for="zona_hora_fin" class="form-label small text-secondary fw-bold text-uppercase">Hora Fin</label>
-                                    <input type="time" id="zona_hora_fin" class="form-control bg-dark-card border-dark-custom text-white" required>
+                                    <input type="time" id="zona_hora_fin" class="form-control bg-input border-dark-custom text-white" required>
                                 </div>
                             </div>
 
@@ -573,7 +573,7 @@
                                     <small class="text-secondary"><span id="zona_desc_contador">0</span> / 20,000 caracteres</small>
                                 </div>
                                 <textarea id="zona_descripcion" rows="8" maxlength="20000"
-                                    class="form-control bg-dark-card border-dark-custom text-white font-monospace"
+                                    class="form-control bg-input border-dark-custom text-white font-monospace"
                                     style="white-space: pre-wrap; resize: vertical;"
                                     placeholder="Escribe aquí el menú acordado, distribución, requerimientos especiales, etc. Se conservarán todos los saltos de línea y espacios..."></textarea>
                             </div>
@@ -631,22 +631,22 @@
 
                             <div class="mb-3">
                                 <label for="bloqueo_fecha" class="form-label small text-secondary fw-bold text-uppercase">Fecha</label>
-                                <input type="date" id="bloqueo_fecha" class="form-control bg-dark-card border-dark-custom text-white" required>
+                                <input type="date" id="bloqueo_fecha" class="form-control bg-input border-dark-custom text-white" required>
                             </div>
 
                             <div class="row g-3">
                                 <div class="col-6">
                                     <label for="bloqueo_hora_inicio" class="form-label small text-secondary fw-bold text-uppercase">Hora Inicio</label>
-                                    <input type="time" id="bloqueo_hora_inicio" class="form-control bg-dark-card border-dark-custom text-white" required>
+                                    <input type="time" id="bloqueo_hora_inicio" class="form-control bg-input border-dark-custom text-white" required>
                                 </div>
                                 <div class="col-6">
                                     <label for="bloqueo_hora_fin" class="form-label small text-secondary fw-bold text-uppercase">Hora Fin</label>
-                                    <input type="time" id="bloqueo_hora_fin" class="form-control bg-dark-card border-dark-custom text-white" required>
+                                    <input type="time" id="bloqueo_hora_fin" class="form-control bg-input border-dark-custom text-white" required>
                                 </div>
                             </div>
                             <div class="mt-3">
                                 <label for="bloqueo_comensales" class="form-label small text-secondary fw-bold text-uppercase">Número de Comensales</label>
-                                <input type="number" id="bloqueo_comensales" class="form-control bg-dark-card border-dark-custom text-white" min="1" value="1" required>
+                                <input type="number" id="bloqueo_comensales" class="form-control bg-input border-dark-custom text-white" min="1" value="1" required>
                             </div>
                         </div>
 
